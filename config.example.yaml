@@ -1,0 +1,35 @@
+# Стартовые параметры Mneme.
+# Размерность эмбеддинга в sql/001_init.sql должна совпасть с ответом Ollama
+# до первой загрузки корпуса. Для bge-m3 это 1024.
+
+listen: 127.0.0.1:8080
+
+postgres:
+  dsn: postgres://mneme:mneme@localhost:5432/mneme?sslmode=disable
+
+redis:
+  addr: localhost:6379
+
+ollama:
+  base_url: http://localhost:11434
+  embed_model: bge-m3
+  chat_model: qwen2.5:7b
+  temperature: 0.1
+
+chunk:
+  target_tokens: 512
+  overlap_tokens: 80
+  max_tokens: 800
+
+retrieve:
+  fts_k: 40
+  vector_k: 40
+  rrf_k: 60
+  context_k: 8
+
+embed:
+  batch: 16
+  concurrency: 1
+
+watch:
+  extensions: [".md", ".markdown", ".pdf"]
